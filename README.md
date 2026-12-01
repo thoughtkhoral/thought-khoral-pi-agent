@@ -1,6 +1,6 @@
 # ThoughtKhoral Pi agent
 
-[Worker specifications](.ai/specs/README.md) · [Documentation index](docs/README.md)
+[Worker specifications](.ai/specs/README.md) · [Documentation requirements](.ai/specs/what/public-documentation.md) · [Documentation index](docs/README.md)
 
 The package pins Pi SDK 1.6.1 and validates the room text turn schema from
 ThoughtKhoral contracts commit `a6c7d00e876246b24141c3e35119ac62de09b0fc`.
