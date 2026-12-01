@@ -12,8 +12,8 @@ const provider = createServer(async (request, response) => {
   let raw = '';
   for await (const chunk of request) raw += chunk;
   const payload = JSON.parse(raw);
-  const transcript = JSON.parse(payload.messages.at(-1).content);
-  const text = transcript.entries.map(entry => entry.text);
+  const { context, request: trigger } = JSON.parse(payload.messages.at(-1).content);
+  const text = context.entries.map(entry => entry.text);
   const record = {
     number: ++count,
     path: request.url,
@@ -24,7 +24,7 @@ const provider = createServer(async (request, response) => {
     privateSeed: text.includes('targeted fixture canary'),
     crossRoomSeed: text.includes('other room fixture canary'),
     sawPriorPiReply: text.includes('Pi fixture reply 1'),
-    trigger: text.at(-1),
+    trigger,
   };
   appendFileSync(capture, JSON.stringify(record) + '\n', { mode: 0o600 });
   response.writeHead(200, { 'content-type': 'text/event-stream' });

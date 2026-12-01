@@ -13,8 +13,9 @@ The packaged worker listens on port 9093. Set
 `THOUGHT_KHORAL_PI_WORKER_STATE_DIR` to a persistent, owner-only directory for
 the worker UID. The runtime expects a local proxy at
 `http://127.0.0.1:3128/v1/chat/completions`. The worker forwards only the pinned
-model and authorized conversation projection. Provider authentication belongs
-to the proxy.
+model and authorized conversation projection. It sends the broker-validated
+trigger as the current request and supplies earlier messages and decisions as
+reference context. Provider authentication belongs to the proxy.
 
 - `POST /v1/turns` starts an authorized turn. It returns 202 while running and
   200 with a terminal receipt on exact replay. A changed binding returns 409.
