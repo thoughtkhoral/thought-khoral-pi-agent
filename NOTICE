@@ -1,0 +1,9 @@
+ThoughtKhoral Pi agent
+Copyright 2026 ThoughtKhoral contributors
+
+Worker source and fixtures originated in the ThoughtKhoral platform project.
+The worker and documentation are licensed under the Apache License, Version 2.0.
+
+The vendored room-text-turn schema originates in thought-khoral-contracts.
+Its exact source commit is recorded in README.md. Installed dependencies retain
+their individual licenses and notices in their package directories.
