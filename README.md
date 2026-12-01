@@ -17,6 +17,9 @@ model and authorized conversation projection. It sends the broker-validated
 trigger as the current request and supplies earlier messages and decisions as
 reference context. Provider authentication belongs to the proxy.
 
+The public tests below use a loopback mock. A live run needs an accessible
+self-hosted model endpoint and matching worker and proxy image pins.
+
 - `POST /v1/turns` starts an authorized turn. It returns 202 while running and
   200 with a terminal receipt on exact replay. A changed binding returns 409.
 - `GET /v1/receipts/{task}` returns 404 for an unknown task, 202 for an active
